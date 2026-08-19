@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ViBe upgrades pretrained video diffusion transformers for ultra-high-resolution video synthesis using pure image supervision, Relay LoRA, GCLF Attention, and HFATO.">
+  <meta name="keywords" content="ViBe, ultra-high-resolution video generation, video diffusion transformer, Relay LoRA, GCLF Attention, HFATO, ECCV 2026">
+  <meta name="author" content="Yunfeng Wu, Hongying Cheng, Zihao He, Songhua Liu">
+  <meta name="theme-color" content="#07111f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ViBe — Ultra-High-Resolution Video Synthesis Born from Pure Images">
+  <meta property="og:description" content="Generate richly detailed ultra-high-resolution videos by adapting a pretrained video DiT with pure images.">
+  <meta property="og:image" content="static/images/vibe_teaser.jpg">
+  <meta property="og:url" content="https://willwu111.github.io/ViBe/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ViBe — Ultra-High-Resolution Video Synthesis Born from Pure Images">
+  <meta name="twitter:description" content="Pure-image adaptation for ultra-high-resolution video generation.">
+  <meta name="twitter:image" content="static/images/vibe_teaser.jpg">
+
+  <title>ViBe | Ultra-High-Resolution Video Synthesis Born from Pure Images</title>
+  <link rel="icon" href="static/images/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script defer src="static/js/index.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "ViBe: Ultra-High-Resolution Video Synthesis Born from Pure Images",
+    "author": [
+      {"@type": "Person", "name": "Yunfeng Wu", "url": "https://willwu111.github.io"},
+      {"@type": "Person", "name": "Hongying Cheng"},
+      {"@type": "Person", "name": "Zihao He"},
+      {"@type": "Person", "name": "Songhua Liu", "url": "https://huage001.github.io/"}
+    ],
+    "datePublished": "2026-03-24",
+    "url": "https://arxiv.org/abs/2603.23326",
+    "codeRepository": "https://github.com/WillWu111/ViBe",
+    "description": "An image-only adaptation framework for ultra-high-resolution video generation with Relay LoRA, GCLF Attention, and a high-frequency-aware training objective."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" aria-label="Primary navigation">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="ViBe home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>ViBe</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#showcase">Showcase</a>
+        <a href="#motivation">Motivation</a>
+        <a href="#method">Method</a>
+        <a href="#citation">Citation</a>
+      </nav>
+      <a class="nav-paper" href="https://arxiv.org/abs/2603.23326" target="_blank" rel="noopener">Read paper <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top">
+      <div class="aurora aurora-one" aria-hidden="true"></div>
+      <div class="aurora aurora-two" aria-hidden="true"></div>
+      <div class="hero-grid"></div>
+
+      <div class="hero-copy page-shell">
+        <div class="venue-pill"><span></span> ECCV 2026</div>
+        <h1><span class="title-vibe">ViBe</span><br>Ultra-High-Resolution Video Synthesis <em>Born from Pure Images</em></h1>
+        <p class="hero-lede">Upgrade a pretrained video Diffusion Transformer to synthesize richly detailed 4K video—without training on high-resolution video data.</p>
+
+        <div class="authors" aria-label="Paper authors">
+          <a href="https://willwu111.github.io" target="_blank" rel="noopener">Yunfeng Wu<sup>1,2*</sup></a>
+          <span>Hongying Cheng<sup>1,3*</sup></span>
+          <span>Zihao He<sup>1</sup></span>
+          <a href="https://huage001.github.io/" target="_blank" rel="noopener">Songhua Liu<sup>1†</sup></a>
+        </div>
+
+        <div class="affiliations">
+          <p><sup>1</sup> School of Artificial Intelligence, Shanghai Jiao Tong University</p>
+          <p><sup>2</sup> Xi’an Jiaotong-Liverpool University &nbsp; <sup>3</sup> Jilin University</p>
+          <p class="author-notes"><span>* Equal contribution</span><span>† Corresponding author</span></p>
+        </div>
+
+        <div class="hero-actions">
+          <a class="action primary-action" href="https://arxiv.org/abs/2603.23326" target="_blank" rel="noopener"><span class="action-icon">A</span> arXiv</a>
+          <a class="action secondary-action" href="https://github.com/WillWu111/ViBe" target="_blank" rel="noopener"><span class="action-icon">⌘</span> Code</a>
+        </div>
+      </div>
+
+      <div class="hero-stats page-shell" aria-label="Research highlights">
+        <div><strong>4K</strong><span>Video synthesis</span></div>
+        <div><strong>0</strong><span>Video training data</span></div>
+        <div><strong>+0.8</strong><span>VBench gain</span></div>
+      </div>
+    </section>
+
+    <section class="showcase-section" id="showcase" aria-labelledby="showcase-title">
+      <div class="wide-shell">
+        <div class="section-kicker light-kicker"><span>01</span> Generated worlds</div>
+        <div class="showcase-heading">
+          <h2 id="showcase-title">Resolution you can <em>feel.</em></h2>
+          <p>Four generated examples, spanning 1080P to 4K, combined into one continuous showcase.</p>
+        </div>
+        <div class="video-frame">
+          <video controls autoplay muted loop playsinline preload="metadata" poster="static/images/vibe_teaser.jpg" aria-label="ViBe ultra-high-resolution video generation showcase">
+            <source src="static/videos/vibe_showcase_1080p.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+          <div class="video-badge"><span class="live-dot"></span> ViBe · 1080P / 2K / 3K / 4K</div>
+        </div>
+        <p class="showcase-caption">Pottery studio · Pizza macro · Floral portrait · Garden rabbits</p>
+      </div>
+    </section>
+
+    <section class="paper-section abstract-section" aria-labelledby="abstract-title">
+      <div class="page-shell two-column">
+        <div>
+          <div class="section-kicker"><span>02</span> Abstract</div>
+          <h2 id="abstract-title">Pure images.<br><em>Native motion.</em></h2>
+        </div>
+        <div class="abstract-copy">
+          <p>Transformer-based video diffusion models rely on 3D attention over spatial and temporal tokens, making end-to-end training for ultra-high-resolution videos prohibitively expensive. ViBe instead adapts a video DiT using only images, separating modality alignment from spatial extrapolation.</p>
+          <p>Relay LoRA bridges the image–video modality gap through two-stage adaptation. Global-Coarse-Local-Fine Attention preserves global semantics while modeling local detail, and a High-Frequency-Awareness Training Objective explicitly teaches the model to recover sharp textures. The result is coherent, richly detailed ultra-high-resolution video without any video training data.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-section idea-section" aria-labelledby="ideas-title">
+      <div class="page-shell">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker"><span>03</span> Key ideas</div>
+            <h2 id="ideas-title">Three ideas, one image-only path to 4K.</h2>
+          </div>
+          <p>ViBe decomposes a difficult video adaptation problem into focused components that preserve motion while unlocking spatial detail.</p>
+        </div>
+        <div class="idea-grid">
+          <article class="idea-card card-relay">
+            <div class="idea-index">01</div>
+            <h3>Relay LoRA</h3>
+            <p>First bridge the modality gap at low resolution, then learn high-resolution spatial extrapolation. At inference, retain only the second adapter.</p>
+            <span class="idea-tag">Modality alignment</span>
+          </article>
+          <article class="idea-card card-gclf">
+            <div class="idea-index">02</div>
+            <h3>GCLF Attention</h3>
+            <p>Combine fine local modeling with compact global context to maintain coherent layouts while resolving small structures and textures.</p>
+            <span class="idea-tag">Global + local</span>
+          </article>
+          <article class="idea-card card-hfato">
+            <div class="idea-index">03</div>
+            <h3>HFATO</h3>
+            <p>Recover clean high-frequency components from degraded latent inputs using a dedicated reconstruction objective.</p>
+            <span class="idea-tag">Detail recovery</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-section figure-section motivation-section" id="motivation" aria-labelledby="motivation-title">
+      <div class="wide-shell">
+        <div class="section-heading figure-heading">
+          <div>
+            <div class="section-kicker"><span>04</span> Motivation</div>
+            <h2 id="motivation-title">The image–video gap.</h2>
+          </div>
+          <p>Naive image fine-tuning can improve spatial resolution but contaminate the video modality. Relay LoRA separates what should be learned from what should be preserved.</p>
+        </div>
+        <figure class="paper-figure motivation-figure">
+          <div class="figure-scroll">
+            <img src="static/images/vibe_motivation.svg" alt="Motivation diagram contrasting a general image-video adaptation pipeline with ViBe's Relay LoRA strategy" loading="lazy" width="2945" height="769">
+          </div>
+          <figcaption>Relay LoRA learns high-resolution capability through images while retaining the pretrained model’s native video-generation behavior.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="paper-section figure-section method-section" id="method" aria-labelledby="method-title">
+      <div class="wide-shell">
+        <div class="section-heading figure-heading">
+          <div>
+            <div class="section-kicker"><span>05</span> Method</div>
+            <h2 id="method-title">A two-stage relay.</h2>
+          </div>
+          <p>Low-resolution images align the modality in Stage 1; high-resolution images teach spatial extrapolation in Stage 2 with GCLF Attention and HFATO.</p>
+        </div>
+        <figure class="paper-figure method-figure">
+          <div class="figure-scroll">
+            <img src="static/images/vibe_method.svg" alt="Overview of ViBe including two-stage Relay LoRA adaptation, GCLF Attention, and the high-frequency-aware training objective" loading="lazy" width="1508" height="913">
+          </div>
+          <figcaption>Overview of ViBe. Snowflakes indicate frozen adapters; flames indicate trainable adapters.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="paper-section results-section" aria-labelledby="results-title">
+      <div class="page-shell results-wrap">
+        <div>
+          <div class="section-kicker light-kicker"><span>06</span> Results</div>
+          <h2 id="results-title">Born from images.<br><em>Built for video.</em></h2>
+          <p class="results-lede">ViBe achieves state-of-the-art ultra-high-resolution generation quality while keeping training surprisingly lean.</p>
+        </div>
+        <div class="result-list">
+          <article><strong>2.3K</strong><div><h3>Training images</h3><p>Pure image supervision at 2752 × 1536 resolution.</p></div></article>
+          <article><strong>1×</strong><div><h3>A100 GPU</h3><p>Two-stage adaptation completes in about one day.</p></div></article>
+          <article><strong>4K</strong><div><h3>Generation</h3><p>Rich local detail with coherent global structure.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-section citation-section" id="citation" aria-labelledby="citation-title">
+      <div class="page-shell">
+        <div class="section-heading citation-heading">
+          <div>
+            <div class="section-kicker"><span>07</span> Citation</div>
+            <h2 id="citation-title">Build on ViBe.</h2>
+          </div>
+          <p>If this work helps your research, please cite the paper and explore the open-source implementation.</p>
+        </div>
+        <div class="bibtex-card">
+          <button class="copy-button" type="button" data-copy-target="bibtex-code" aria-label="Copy BibTeX citation">Copy BibTeX</button>
+          <pre id="bibtex-code"><code>@misc{wu2026vibe,
+  title         = {ViBe: Ultra-High-Resolution Video Synthesis Born from Pure Images},
+  author        = {Yunfeng Wu and Hongying Cheng and Zihao He and Songhua Liu},
+  year          = {2026},
+  eprint        = {2603.23326},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2603.23326}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <div><span class="footer-brand">ViBe</span><p>Ultra-High-Resolution Video Synthesis Born from Pure Images</p></div>
+      <div class="footer-links"><a href="https://arxiv.org/abs/2603.23326" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/WillWu111/ViBe" target="_blank" rel="noopener">Code ↗</a></div>
+      <p class="template-note">Built with the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
