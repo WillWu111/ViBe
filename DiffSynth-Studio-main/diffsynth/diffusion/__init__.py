@@ -1,6 +1,5 @@
 from .flow_match import FlowMatchScheduler
 from .training_module import DiffusionTrainingModule
-from .training_module_dolora import DiffusionDoLoRATrainingModule
 from .logger import ModelLogger
 from .runner import launch_training_task, launch_data_process_task
 from .parsers import *

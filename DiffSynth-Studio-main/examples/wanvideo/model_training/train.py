@@ -3,11 +3,9 @@ from diffsynth.core import UnifiedDataset
 from diffsynth.core.data.operators import LoadVideo, LoadAudio, ImageCropAndResize, ToAbsolutePath
 from diffsynth.pipelines.wan_video import WanVideoPipeline, ModelConfig
 from diffsynth.diffusion import *
-from diffsynth.diffusion.training_module_dolora import DiffusionDoLoRATrainingModule
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
 
 class WanTrainingModule(DiffusionTrainingModule): #普通lora实现
-# class WanTrainingModule(DiffusionDoLoRATrainingModule): #dolora实现
     def __init__(
         self,
         model_paths=None, model_id_with_origin_paths=None,

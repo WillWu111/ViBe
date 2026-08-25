@@ -10,7 +10,7 @@ accelerate launch /home/ma-user/workspace/yunfeng/DiffSynth-Studio-main/examples
   --learning_rate 1e-4 \
   --num_epochs 5 \
   --remove_prefix_in_ckpt "pipe.dit." \
-  --output_path "/cache/yunfeng/eccv_wan2.1/dolora1" \
+  --output_path "/cache/yunfeng/eccv_wan2.1/lora1" \
   --lora_base_model "dit" \
   --lora_target_modules "q,k,v,o,ffn.0,ffn.2" \
   --lora_rank 32\
