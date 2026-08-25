@@ -15,7 +15,7 @@ from ..diffusion import FlowMatchScheduler
 from ..core import ModelConfig, gradient_checkpoint_forward
 from ..diffusion.base_pipeline import BasePipeline, PipelineUnit
 
-from ..models.wan_video_dit import WanModel, sinusoidal_embedding_1d, init_local_downsample_mask_flex, BLOCK_MASK as flex_block_mask
+from ..models.wan_video_dit import WanModel, sinusoidal_embedding_1d
 from ..models.wan_video_dit_s2v import rope_precompute
 from ..models.wan_video_text_encoder import WanTextEncoder, HuggingfaceTokenizer
 from ..models.wan_video_vae import WanVideoVAE
@@ -1163,9 +1163,6 @@ def model_fn_wan_video(
     control_camera_latents_input = None,
     fuse_vae_embedding_in_latents: bool = False,
     base: bool = False,
-    num_frames: int = 121,
-    height: int = 1536,
-    width: int = 2752,
     spatial_down_factor: int = 2,
     **kwargs,
 ):
@@ -1321,18 +1318,6 @@ def model_fn_wan_video(
         )
     
     # blocks
-    # Auto-initialize flex attention mask for spatial downsample if needed
-    if not base and flex_block_mask is None:
-        init_local_downsample_mask_flex(
-            num_frames=(f - 1) // 4 + 1,
-            height=h,
-            width=w,
-            d_h=h // 2,
-            d_w=w // 2,
-            spatial_down_factor=spatial_down_factor,
-            device=x.device,
-        )
-    
     if use_unified_sequence_parallel:
         if dist.is_initialized() and dist.get_world_size() > 1:
             chunks = torch.chunk(x, get_sequence_parallel_world_size(), dim=1)
@@ -1342,11 +1327,6 @@ def model_fn_wan_video(
     if tea_cache_update:
         x = tea_cache.update(x)
     else:
-        def create_custom_forward(module):
-            def custom_forward(*inputs):
-                return module(*inputs)
-            return custom_forward
-        
         def create_custom_forward_vap(block, vap):
             def custom_forward(*inputs):
                 return vap(block, *inputs)
@@ -1371,21 +1351,20 @@ def model_fn_wan_video(
                 else:
                     x, x_vap = vap(block, x, context, t_mod, freqs, x_vap, context_vap, t_mod_vap, freqs_vap, block_id)
             else:
-                if use_gradient_checkpointing_offload:
-                    with torch.autograd.graph.save_on_cpu():
-                        x, x_vap = torch.utils.checkpoint.checkpoint(
-                            create_custom_forward_vap(block, vap),
-                            x, context, t_mod, freqs, x_vap, context_vap, t_mod_vap, freqs_vap, block_id,
-                            use_reentrant=False
-                        )
-                elif use_gradient_checkpointing:
-                    x, x_vap = torch.utils.checkpoint.checkpoint(
-                        create_custom_forward_vap(block, vap),
-                        x, context, t_mod, freqs, x_vap, context_vap, t_mod_vap, freqs_vap, block_id,
-                        use_reentrant=False
-                    )
-                else:
-                    x = block(x, context, t_mod, freqs, num_frames = (num_frames - 1) // 4 + 1, height = height // 32, width = width // 32, base=base, spatial_down_factor = spatial_down_factor)
+                x = gradient_checkpoint_forward(
+                    block,
+                    use_gradient_checkpointing,
+                    use_gradient_checkpointing_offload,
+                    x,
+                    context,
+                    t_mod,
+                    freqs,
+                    f,
+                    h,
+                    w,
+                    base,
+                    spatial_down_factor,
+                )
 
             # VACE
             if vace_context is not None and block_id in vace.vace_layers_mapping:

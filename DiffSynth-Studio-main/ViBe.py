@@ -11,11 +11,10 @@ from huggingface_hub import hf_hub_download
 parser = argparse.ArgumentParser(description="ViBe: Video Generation Pipeline")
 parser.add_argument("--target_height", type=int, default=1408, help="Target video height (default: 1408)")
 parser.add_argument("--target_width", type=int, default=2560, help="Target video width (default: 2560)")
+parser.add_argument("--num_frames", type=int, default=121, help="Number of output frames (default: 121)")
 parser.add_argument("--spatial_down_factor", type=int, default=2, help="Spatial downsample factor (default: 2)")
 args = parser.parse_args()
 
-os.environ["HF_TOKEN"] = "hf_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-os.environ["DIFFSYNTH_SKIP_DOWNLOAD"] = "True"
 video_save_dir = "./videos"
 os.makedirs(video_save_dir, exist_ok=True)
 
@@ -39,7 +38,7 @@ pipe = WanVideoPipeline.from_pretrained(
     tokenizer_config=ModelConfig(model_id="Wan-AI/Wan2.1-T2V-1.3B", origin_file_pattern="google/umt5-xxl/"),
 )
 
-num_frames = 121
+num_frames = args.num_frames
 base_height = 704
 base_width = 1280
 
@@ -50,7 +49,7 @@ video = pipe(
     prompt="A realistic close-up of an elderly man with silver-gray hair and a soft beard, sitting on sunlit grass. He wears a light linen shirt and a beige vest, his face illuminated by warm afternoon sunlight filtering through the trees. The camera moves from a medium shot to a close-up, capturing defined wrinkles, sun-kissed skin texture, and individual beard strands. His eyes sparkle with vitality, exuding a sense of wisdom and energy. The background is softly blurred with golden bokeh, highlighting the lively and confident expression on his face. High realism, natural lighting, ultra-detailed texture, 8K resolution, cinematic depth of field.",
     negative_prompt="low resolution, blurry, flat colors, unrealistic lighting, toy-like, distorted wings, bad reflections, low detail, smearing, banding, flicker, jitter, text, watermark",
     height=base_height, width=base_width,
-    num_frames=1,
+    num_frames=num_frames,
     base=True,
 )
 save_video(video, os.path.join(video_save_dir,"base.mp4"), fps=15, quality=5)
@@ -65,7 +64,7 @@ video = pipe(
     prompt="A realistic close-up of an elderly man with silver-gray hair and a soft beard, sitting on sunlit grass. He wears a light linen shirt and a beige vest, his face illuminated by warm afternoon sunlight filtering through the trees. The camera moves from a medium shot to a close-up, capturing defined wrinkles, sun-kissed skin texture, and individual beard strands. His eyes sparkle with vitality, exuding a sense of wisdom and energy. The background is softly blurred with golden bokeh, highlighting the lively and confident expression on his face. High realism, natural lighting, ultra-detailed texture, 8K resolution, cinematic depth of field.",
     negative_prompt="low resolution, blurry, flat colors, unrealistic lighting, toy-like, distorted wings, bad reflections, low detail, smearing, banding, flicker, jitter, text, watermark",
     height=target_height, width=target_width,
-    num_frames=1,
+    num_frames=num_frames,
     base=False,
     spatial_down_factor=args.spatial_down_factor,
 )
