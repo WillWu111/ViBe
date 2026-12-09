@@ -4,16 +4,16 @@
 </h1>
 
 <p align="center">
-  <strong><a href="https://willwu111.github.io/">Yunfeng Wu</a></strong><sup>1,2,*</sup>&nbsp;&nbsp;
-  <strong><a href="https://link.springer.com/chapter/10.1007/978-3-032-37167-6_19#auth-Hongying-Cheng">Hongying Cheng</a></strong><sup>1,3,*</sup>&nbsp;&nbsp;
-  <strong><a href="https://scholar.google.com/citations?user=65re5lMAAAAJ">Zihao He</a></strong><sup>1</sup>&nbsp;&nbsp;
-  <strong><a href="https://huage001.github.io/">Songhua Liu</a></strong><sup>1,†</sup>
+  <strong>Yunfeng Wu</strong><sup>1,2,*</sup>&nbsp;&nbsp;
+  <strong>Hongying Cheng</strong><sup>1,3,*</sup>&nbsp;&nbsp;
+  <strong>Zihao He</strong><sup>1</sup>&nbsp;&nbsp;
+  <strong>Songhua Liu</strong><sup>1,†</sup>
 </p>
 
 <p align="center">
-  <sup>1</sup> School of Artificial Intelligence, <a href="https://en.sjtu.edu.cn/">Shanghai Jiao Tong University</a><br>
-  <sup>2</sup> <a href="https://www.xjtlu.edu.cn/en/">Xi’an Jiaotong-Liverpool University</a><br>
-  <sup>3</sup> <a href="https://en.jlu.edu.cn/">Jilin University</a>
+  <sup>1</sup> School of Artificial Intelligence, Shanghai Jiao Tong University<br>
+  <sup>2</sup> Xi’an Jiaotong-Liverpool University<br>
+  <sup>3</sup> Jilin University
 </p>
 
 <p align="center">
@@ -25,6 +25,7 @@
   <a href="https://willwu111.github.io/ViBe/"><img src="https://img.shields.io/badge/Project%20Page-2563eb" alt="Project Page"></a>
   <a href="https://arxiv.org/pdf/2603.23326"><img src="https://img.shields.io/badge/arXiv-2603.23326-b31b1b?logo=arxiv&amp;logoColor=white" alt="arXiv paper 2603.23326"></a>
   <a href="https://huggingface.co/yunfengWu/ViBe"><img src="https://img.shields.io/badge/Hugging%20Face-Weights-ffd21e?logo=huggingface" alt="ViBe weights on Hugging Face"></a>
+  <a href="https://www.modelscope.cn/models/WillWu111/ViBe"><img src="https://img.shields.io/badge/ModelScope-Weights-624aff" alt="ViBe weights on ModelScope"></a>
   <a href="https://github.com/WillWu111/ViBe/stargazers"><img src="https://img.shields.io/github/stars/WillWu111/ViBe?style=flat&amp;logo=github&amp;label=Stars" alt="GitHub stars"></a>
 </p>
 
@@ -71,11 +72,11 @@ git clone https://github.com/WillWu111/ViBe.git
 
 ## **Models** 🤖
 
-We provide our trained LoRA models for ultra-high-resolution video synthesis. You can download them from Hugging Face:
+We provide our trained LoRA models for ultra-high-resolution video synthesis on Hugging Face and ModelScope.
 
 | Model | Description | Download |
 |-------|-------------|----------|
-| ViBe LoRA | Relay LoRA for high-resolution video generation | [Download](https://huggingface.co/yunfengWu/ViBe) |
+| ViBe LoRA | Relay LoRA for high-resolution video generation | [Hugging Face](https://huggingface.co/yunfengWu/ViBe) · [ModelScope](https://www.modelscope.cn/models/WillWu111/ViBe) |
 
 ## **Inference** 🚀
 
